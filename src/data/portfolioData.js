@@ -1,10 +1,25 @@
+import iitbCampusImg from '../assets/gallery/iitb-campus.jpg'
+import conferenceImg from '../assets/gallery/conference.jpg'
+import stageTalkImg from '../assets/gallery/stage-talk.jpg'
+import bharatanatyamImg from '../assets/gallery/bharatanatyam.jpg'
+import certKalasadanImg from '../assets/gallery/cert-kalasadan.jpg'
+import certLalitkalaImg from '../assets/gallery/cert-lalitkala.jpg'
+import certImoImg from '../assets/gallery/cert-imo.jpg'
+import trophiesImg from '../assets/gallery/trophies.jpg'
+import karateImg from '../assets/gallery/karate.jpg'
+import iitbCommunityImg from '../assets/gallery/iitb-community.jpg'
+
 export const PROFILE = {
   name: 'Hiranmayi Kolambe',
+  firstName: 'Hiranmayi',
+  lastName: 'Kolambe',
+  rolesLine: ['AI Researcher', 'Environmental Engineer', 'Systems Builder'],
   headline: 'Engineering Regenerative Systems with Artificial Intelligence',
   subtitle:
     'Dual Degree (B.Tech. + M.Tech.) in Environmental Science & Engineering with a Minor in AI & Data Science at IIT Bombay.',
   bio:
-    'I bridge molecular poly-informatics, physics-informed deep learning, and environmental systems engineering to design cleaner water membranes, automated ESG pipelines, and sustainable infrastructure.',
+    'Building AI-driven systems for planetary-scale impact — bridging molecular poly-informatics, physics-informed deep learning, and sustainable water & ESG engineering.',
+  hometown: 'Mulund, Mumbai, Maharashtra',
   location: 'Mumbai, India',
   institution: 'Indian Institute of Technology Bombay',
   graduation: '2027',
@@ -15,12 +30,53 @@ export const PROFILE = {
   portfolioRepo: 'https://github.com/hiranmayikolambe/Portfolio.git',
 }
 
-export const HERO_METRICS = [
-  { label: 'IIT Bombay CPI', value: '8.32', detail: 'Dual Degree + CMINDS AI Minor' },
-  { label: 'PFAS Membrane Models', value: '17+', detail: 'RDKit, PINNs, GNNs & Transformers' },
-  { label: 'Screening Acceleration', value: '4x', detail: 'LLM + Bayesian Optimization HTVS' },
-  { label: 'WWTP Footprint Cut', value: '60%', detail: 'AI-driven process control (GPS-X)' },
+export const HERO_TAGS = [
+  'AI for Science',
+  'GNNs · PINNs',
+  'Membrane Design',
+  'LLM Agents',
+  'ESG Intelligence',
 ]
+
+export const HERO_STATS_STRIP = [
+  { target: 250, suffix: '+', label: 'Patents Analyzed\n(IRCC IITB)' },
+  { target: 1600, suffix: '+', label: 'Water Samples\nModeled' },
+  { target: 17, suffix: '+', label: 'PFAS ML Models\nTrained' },
+  { target: 60, suffix: '%', label: 'WWTP Footprint\nReduction' },
+  { target: 8.32, decimals: 2, suffix: '', label: 'CPI at\nIIT Bombay' },
+]
+
+export const ABOUT_STORY = {
+  eyebrow: 'About Me · Mulund, Mumbai to IIT Bombay',
+  title: 'Where Environmental Engineering Meets Artificial Intelligence',
+  paragraphs: [
+    'I am a Dual Degree (B.Tech. + M.Tech.) student in Environmental Science & Engineering at IIT Bombay, pursuing a Minor in Artificial Intelligence & Data Science from CMINDS — a combination chosen intentionally to solve planetary-scale problems.',
+    'From Mulund, Mumbai to leading campus sustainability initiatives at IIT Bombay, my journey connects computational materials discovery, physics-informed neural networks, and real-world wastewater and ESG automation.',
+    'Outside the lab, I bring 6+ years of classical Bharatanatyam training from Kalasadan, state-level visual arts honors, martial arts discipline, and hands-on UI/UX design experience.',
+  ],
+  pillars: [
+    {
+      domain: 'ai-informatics',
+      title: 'AI & Poly-Informatics',
+      desc: 'PINNs, GNNs, Transformers, RDKit fingerprints, SHAP XAI, Bayesian optimization, and RAG agents.',
+    },
+    {
+      domain: 'water-membrane',
+      title: 'Water & Membrane Engg.',
+      desc: 'PFAS membrane design, WAVE RO simulation, GPS-X/STOAT WWTP automation, and WQI modeling.',
+    },
+    {
+      domain: 'esg-sustainability',
+      title: 'ESG & Climate Systems',
+      desc: 'GRI 300 quantitative E-Matrices, Scope 1–3 carbon dashboards, GreenCo/LEED, and MILP supply chains.',
+    },
+    {
+      domain: 'dl-systems',
+      title: 'Arts, Design & Leadership',
+      desc: 'ESEA General Secretary (250+ members), SARC UI/UX (75k+ users), Bharatanatyam, and state arts honors.',
+    },
+  ],
+}
 
 export const THESIS_SPOTLIGHT = {
   title: 'ML for Membrane Material Design & Property Prediction',
@@ -626,3 +682,86 @@ export const LEADERSHIP_AND_HONORS = {
     },
   ],
 }
+
+export const VERSATILITY_GALLERY = [
+  {
+    id: 'gal-iitb',
+    category: 'campus',
+    title: 'IIT Bombay — Dual Degree Journey',
+    subtitle: 'Environmental Science & Engg. + CMINDS AI Minor',
+    caption: 'Pursuing B.Tech. + M.Tech. (8.32 CPI) with interdisciplinary focus across AI-for-Science and environmental infrastructure.',
+    image: iitbCampusImg,
+  },
+  {
+    id: 'gal-conference',
+    category: 'campus',
+    title: 'Industry & Sustainability Delegation',
+    subtitle: 'ESEA Core Team · Water & Waste Conferences',
+    caption: 'Representing IIT Bombay’s Environmental Science & Engineering Association across trade fairs and technical symposia.',
+    image: conferenceImg,
+  },
+  {
+    id: 'gal-stage',
+    category: 'campus',
+    title: 'Student Leadership & Technical Outreach',
+    subtitle: 'ESEA General Secretary · 250+ Community',
+    caption: 'Hosting research sessions, Green Hackathon, and School Outreach Program (SOP) inspiring students toward green careers.',
+    image: stageTalkImg,
+  },
+  {
+    id: 'gal-dance',
+    category: 'arts',
+    title: 'Classical Bharatanatyam Performance',
+    subtitle: '6+ Years Training · Kalasadan, Mumbai',
+    caption: 'Blending classical rhythm, choreography, and stage discipline as a trained Bharatanatyam artist and InSync / Freshiezza ’23 mentor.',
+    image: bharatanatyamImg,
+  },
+  {
+    id: 'gal-kalasadan',
+    category: 'honors',
+    title: 'Kalasadan Bharatanatyam Certification',
+    subtitle: 'Formal Practical & Theory Training',
+    caption: 'Completed structured classical Bharatanatyam training and examination under Kalasadan, Mulund.',
+    image: certKalasadanImg,
+  },
+  {
+    id: 'gal-lalitkala',
+    category: 'honors',
+    title: 'Maharashtra Lalit Kala Akademi',
+    subtitle: 'State-Level Art Exhibition Selection',
+    caption: 'Selected for the Annual Art Exhibition alongside winning 1st Rank in Maharashtra out of 58,146 students in the Mayor Drawing Competition.',
+    image: certLalitkalaImg,
+  },
+  {
+    id: 'gal-imo',
+    category: 'honors',
+    title: 'SOF International Mathematics Olympiad',
+    subtitle: 'Certificate of Merit · Analytical Foundations',
+    caption: 'Recognized for mathematical problem-solving early in school alongside LIC Student of the Year honors.',
+    image: certImoImg,
+  },
+  {
+    id: 'gal-trophies',
+    category: 'honors',
+    title: 'State & Scholastic Awards Archive',
+    subtitle: 'Visual Arts, Academics & Co-Curricular Honors',
+    caption: 'Collection of trophies earned across state-level drawing competitions, Balshree representation, and school academic excellence.',
+    image: trophiesImg,
+  },
+  {
+    id: 'gal-karate',
+    category: 'arts',
+    title: 'Martial Arts & Physical Discipline',
+    subtitle: 'Karate Stage Demonstration',
+    caption: 'Cultivating focus, resilience, and composure through martial arts alongside classical dance and engineering.',
+    image: karateImg,
+  },
+  {
+    id: 'gal-community',
+    category: 'campus',
+    title: 'IIT Bombay Peer & Field Community',
+    subtitle: 'Collaborative Engineering Cohort',
+    caption: 'Field excursions, department mentorship, and building lifelong engineering friendships at Powai campus.',
+    image: iitbCommunityImg,
+  },
+]

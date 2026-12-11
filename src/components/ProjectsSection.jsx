@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react'
-import { ChevronDown, ChevronUp, Search } from 'lucide-react'
+import { ArrowUpRight, ChevronDown, ChevronUp, Search, X } from 'lucide-react'
 import { PROJECT_CATEGORIES, PROJECTS } from '../data/portfolioData'
 import { DomainIllustration } from './SolarpunkIllustrations'
 
@@ -7,6 +7,7 @@ export default function ProjectsSection() {
   const [category, setCategory] = useState('all')
   const [query, setQuery] = useState('')
   const [showAll, setShowAll] = useState(false)
+  const [selectedProject, setSelectedProject] = useState(null)
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase()
@@ -38,7 +39,6 @@ export default function ProjectsSection() {
             </p>
           </div>
 
-          {/* Search input */}
           <div className="relative w-full lg:w-72">
             <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#5B7466]" />
             <input
@@ -88,7 +88,7 @@ export default function ProjectsSection() {
         {visibleProjects.length === 0 ? (
           <div className="mt-10 rounded-2xl border border-dashed border-[#B9D1B4] bg-white/70 p-10 text-center">
             <p className="text-sm font-medium text-[#4A5D52]">
-              No projects match "{query}". Clear the search filter to browse all 15 builds.
+              No projects match &ldquo;{query}&rdquo;. Clear the search filter to browse all 15 builds.
             </p>
             <button
               type="button"
@@ -106,10 +106,10 @@ export default function ProjectsSection() {
             {visibleProjects.map((project) => (
               <article
                 key={project.id}
-                className="flex flex-col justify-between rounded-2xl border border-[#D4E4CE] bg-white/95 p-6 shadow-xs transition-all hover:-translate-y-0.5 hover:border-[#8AB997] hover:shadow-md"
+                className="group flex flex-col justify-between rounded-2xl border border-[#D4E4CE] bg-white/95 p-6 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-[#1B6B4A] hover:shadow-lg"
               >
                 <div>
-                  <div className="flex items-start justify-between gap-4">
+                  <div className="flex items-start justify-between gap-3">
                     <div className="flex items-start gap-3.5">
                       <DomainIllustration domain={project.category} className="h-11 w-11 shrink-0" />
                       <div>
@@ -124,6 +124,16 @@ export default function ProjectsSection() {
                         </p>
                       </div>
                     </div>
+
+                    <button
+                      type="button"
+                      onClick={() => setSelectedProject(project)}
+                      className="inline-flex shrink-0 items-center gap-1 rounded-full border border-[#D4E4CE] bg-[#F7FAF5] px-2.5 py-1 font-mono text-[11px] font-medium text-[#1B6B4A] transition-colors hover:border-[#1B6B4A] hover:bg-[#E7F4EC]"
+                      aria-label={`Inspect ${project.title}`}
+                    >
+                      Inspect
+                      <ArrowUpRight className="h-3 w-3" />
+                    </button>
                   </div>
 
                   {/* Impact Badges */}
@@ -185,6 +195,82 @@ export default function ProjectsSection() {
           </div>
         )}
       </div>
+
+      {/* Project Detail Modal */}
+      {selectedProject && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#14241B]/70 p-4 backdrop-blur-xs"
+          onClick={() => setSelectedProject(null)}
+          role="dialog"
+          aria-modal="true"
+          aria-label={selectedProject.title}
+        >
+          <div
+            className="relative max-h-[88vh] w-full max-w-2xl overflow-y-auto rounded-3xl border border-[#C9DEC4] bg-[#F8FBF6] p-6 shadow-2xl sm:p-8"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              onClick={() => setSelectedProject(null)}
+              className="absolute top-5 right-5 inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#C9DEC4] bg-white text-[#14241B] hover:bg-[#EAF4ED]"
+              aria-label="Close project details"
+            >
+              <X className="h-4 w-4" />
+            </button>
+
+            <div className="flex items-start gap-4 pr-10">
+              <DomainIllustration domain={selectedProject.category} className="h-12 w-12 shrink-0" />
+              <div>
+                <span className="font-mono text-xs font-semibold text-[#9A5E0A] uppercase">
+                  {selectedProject.period}
+                </span>
+                <h3 className="font-display mt-0.5 text-2xl font-semibold text-[#14241B]">
+                  {selectedProject.title}
+                </h3>
+                <p className="text-sm font-medium text-[#167C80]">
+                  {selectedProject.subtitle} · Guide: {selectedProject.guide}
+                </p>
+              </div>
+            </div>
+
+            <div className="mt-5 flex flex-wrap gap-2">
+              {selectedProject.impactBadges.map((badge) => (
+                <span
+                  key={badge}
+                  className="rounded-full bg-[#FDF3DB] px-3 py-1 font-mono text-xs font-semibold text-[#8C5305]"
+                >
+                  {badge}
+                </span>
+              ))}
+            </div>
+
+            <ul className="mt-5 space-y-3 text-sm leading-relaxed text-[#344A3D] sm:text-base">
+              {selectedProject.bullets.map((b, idx) => (
+                <li key={idx} className="flex items-start gap-2.5">
+                  <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-[#1B6B4A]" />
+                  <span>{b}</span>
+                </li>
+              ))}
+            </ul>
+
+            <div className="mt-6 border-t border-[#DCEAD7] pt-5">
+              <div className="font-mono text-[11px] font-semibold text-[#4A5D52] uppercase">
+                Tools &amp; Methods
+              </div>
+              <div className="mt-2.5 flex flex-wrap gap-2">
+                {selectedProject.tags.map((tag) => (
+                  <span
+                    key={tag}
+                    className="rounded-md border border-[#CBE0C8] bg-white px-3 py-1 font-mono text-xs font-medium text-[#1B6B4A]"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   )
 }

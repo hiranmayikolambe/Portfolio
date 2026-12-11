@@ -3,18 +3,20 @@ import { ArrowUpRight, Menu, X } from 'lucide-react'
 import { PROFILE } from '../data/portfolioData'
 
 const NAV_LINKS = [
+  { label: 'About', href: '#about' },
+  { label: '3D Lab', href: '#solarpunk-3d' },
   { label: 'Thesis', href: '#thesis' },
   { label: 'Timeline', href: '#timeline' },
   { label: 'Projects', href: '#projects' },
   { label: 'Skills', href: '#skills' },
-  { label: 'Leadership', href: '#leadership' },
+  { label: 'Gallery', href: '#versatility' },
 ]
 
 export default function Navbar() {
   const [open, setOpen] = useState(false)
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[#D5E3CE]/80 bg-[#F6F9F3]/85 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-[#D5E3CE]/80 bg-[#F6F9F3]/90 backdrop-blur-md">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
         <a href="#top" className="group flex shrink-0 items-center gap-2.5">
           <svg
@@ -49,7 +51,7 @@ export default function Navbar() {
             <a
               key={item.href}
               href={item.href}
-              className="whitespace-nowrap rounded-full px-3.5 py-1.5 text-sm font-medium text-[#344A3D] transition-colors hover:bg-[#E4EFE0] hover:text-[#14241B]"
+              className="whitespace-nowrap rounded-full px-3 py-1.5 text-sm font-medium text-[#344A3D] transition-colors hover:bg-[#E4EFE0] hover:text-[#14241B]"
             >
               {item.label}
             </a>
