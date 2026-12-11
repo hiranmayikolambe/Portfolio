@@ -1,5 +1,6 @@
 import React from 'react'
 import { ArrowUpRight, GitBranch, Mail, MapPin } from 'lucide-react'
+import profileImg from '../assets/profile.jpg'
 import { PROFILE } from '../data/portfolioData'
 import { SolarpunkHorizonFooter } from './SolarpunkIllustrations'
 
@@ -10,10 +11,19 @@ export default function FooterSection() {
         <div className="rounded-3xl border border-[#C6DCC0] bg-white/90 p-7 shadow-sm backdrop-blur-xs sm:p-10">
           <div className="grid items-center gap-8 md:grid-cols-12">
             <div className="md:col-span-7">
-              <span className="font-mono text-xs font-semibold tracking-wider text-[#167C80] uppercase">
-                Open to Research &amp; Engineering Collaborations
-              </span>
-              <h2 className="font-display mt-2 text-2xl font-semibold text-[#14241B] sm:text-3xl">
+              <div className="mb-3 flex items-center gap-3">
+                <div className="h-12 w-12 shrink-0 overflow-hidden rounded-full border border-[#1B6B4A] bg-[#E8F4EC] ring-2 ring-[#F4B942]/30">
+                  <img
+                    src={profileImg}
+                    alt="Hiranmayi Kolambe"
+                    className="h-full w-full scale-[1.1] object-cover object-top"
+                  />
+                </div>
+                <span className="font-mono text-xs font-semibold tracking-wider text-[#167C80] uppercase">
+                  Open to Research &amp; Engineering Collaborations
+                </span>
+              </div>
+              <h2 className="font-display text-2xl font-semibold text-[#14241B] sm:text-3xl">
                 Let&apos;s build sustainable, intelligent systems together.
               </h2>
               <p className="mt-2.5 text-sm leading-relaxed text-[#4A5D52] sm:text-base">
