@@ -118,7 +118,9 @@ export default function Versatility3DGallery() {
                       <img
                         src={item.image}
                         alt={item.title}
-                        className="h-full w-full object-cover object-center transition-transform duration-500 hover:scale-105"
+                        className={`h-full w-full transition-transform duration-500 hover:scale-105 ${
+                          item.fitClass || 'object-cover object-top'
+                        }`}
                       />
                       {isCenter && (
                         <span className="absolute right-2.5 bottom-2.5 inline-flex items-center gap-1 rounded-full bg-[#14241B]/80 px-2.5 py-1 font-mono text-[10px] font-medium text-white backdrop-blur-xs">
@@ -194,7 +196,11 @@ export default function Versatility3DGallery() {
                 }`}
                 aria-label={`Select ${item.title}`}
               >
-                <img src={item.image} alt="" className="h-full w-full object-cover" />
+                <img
+                  src={item.image}
+                  alt=""
+                  className={`h-full w-full ${item.fitClass || 'object-cover object-top'}`}
+                />
               </button>
             ))}
           </div>
