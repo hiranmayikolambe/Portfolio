@@ -31,7 +31,7 @@ export default function Versatility3DGallery() {
   const goNext = () => setActiveIndex((prev) => (prev + 1) % items.length)
 
   return (
-    <section id="versatility" className="py-14 sm:py-20">
+    <section id="versatility" className="scroll-mt-20 py-14 sm:py-20">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div>
@@ -114,16 +114,32 @@ export default function Versatility3DGallery() {
                       isCenter ? 'border-[#1B6B4A] ring-2 ring-[#F4B942]/45' : 'border-[#C9DEC4]'
                     }`}
                   >
-                    <div className="relative h-[200px] w-full overflow-hidden bg-[#EEF5EA] sm:h-[245px]">
-                      <img
-                        src={item.image}
-                        alt={item.title}
-                        className={`h-full w-full transition-transform duration-500 hover:scale-105 ${
-                          item.fitClass || 'object-cover object-top'
-                        }`}
-                      />
+                    <div className="relative h-[210px] w-full overflow-hidden bg-[#EEF5EA] sm:h-[255px]">
+                      {item.ambientContain ? (
+                        <>
+                          <img
+                            src={item.image}
+                            alt=""
+                            aria-hidden="true"
+                            className="absolute inset-0 h-full w-full scale-110 object-cover opacity-35 blur-md"
+                            style={{ objectPosition: '50% 15%' }}
+                          />
+                          <img
+                            src={item.image}
+                            alt={item.title}
+                            className="relative z-10 h-full w-full object-contain p-1 transition-transform duration-500 hover:scale-105"
+                          />
+                        </>
+                      ) : (
+                        <img
+                          src={item.image}
+                          alt={item.title}
+                          className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
+                          style={{ objectPosition: item.objectPosition || '50% 20%' }}
+                        />
+                      )}
                       {isCenter && (
-                        <span className="absolute right-2.5 bottom-2.5 inline-flex items-center gap-1 rounded-full bg-[#14241B]/80 px-2.5 py-1 font-mono text-[10px] font-medium text-white backdrop-blur-xs">
+                        <span className="absolute right-2.5 bottom-2.5 z-20 inline-flex items-center gap-1 rounded-full bg-[#14241B]/80 px-2.5 py-1 font-mono text-[10px] font-medium text-white backdrop-blur-xs">
                           <Expand className="h-3 w-3" />
                           Inspect
                         </span>
@@ -199,7 +215,8 @@ export default function Versatility3DGallery() {
                 <img
                   src={item.image}
                   alt=""
-                  className={`h-full w-full ${item.fitClass || 'object-cover object-top'}`}
+                  className={item.ambientContain ? 'h-full w-full bg-[#EEF5EA] object-contain' : 'h-full w-full object-cover'}
+                  style={item.ambientContain ? undefined : { objectPosition: item.objectPosition || '50% 18%' }}
                 />
               </button>
             ))}

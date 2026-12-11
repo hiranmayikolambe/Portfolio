@@ -691,7 +691,7 @@ export const VERSATILITY_GALLERY = [
     subtitle: 'Environmental Science & Engg. + CMINDS AI Minor',
     caption: 'Pursuing B.Tech. + M.Tech. (8.32 CPI) with interdisciplinary focus across AI-for-Science and environmental infrastructure.',
     image: iitbCampusImg,
-    fitClass: 'object-contain bg-[#EEF5EA]',
+    ambientContain: true,
   },
   {
     id: 'gal-conference',
@@ -700,7 +700,7 @@ export const VERSATILITY_GALLERY = [
     subtitle: 'ESEA Core Team · Water & Waste Conferences',
     caption: 'Representing IIT Bombay’s Environmental Science & Engineering Association across trade fairs and technical symposia.',
     image: conferenceImg,
-    fitClass: 'object-cover object-[50%_12%]',
+    ambientContain: true,
   },
   {
     id: 'gal-stage',
@@ -709,7 +709,7 @@ export const VERSATILITY_GALLERY = [
     subtitle: 'ESEA General Secretary · 250+ Community',
     caption: 'Hosting research sessions, Green Hackathon, and School Outreach Program (SOP) inspiring students toward green careers.',
     image: stageTalkImg,
-    fitClass: 'object-cover object-[50%_10%]',
+    ambientContain: true,
   },
   {
     id: 'gal-dance',
@@ -718,7 +718,7 @@ export const VERSATILITY_GALLERY = [
     subtitle: '6+ Years Training · Kalasadan, Mumbai',
     caption: 'Blending classical rhythm, choreography, and stage discipline as a trained Bharatanatyam artist and InSync / Freshiezza ’23 mentor.',
     image: bharatanatyamImg,
-    fitClass: 'object-cover object-[50%_18%]',
+    objectPosition: '50% 18%',
   },
   {
     id: 'gal-kalasadan',
@@ -727,7 +727,7 @@ export const VERSATILITY_GALLERY = [
     subtitle: 'Formal Practical & Theory Training',
     caption: 'Completed structured classical Bharatanatyam training and examination under Kalasadan, Mulund.',
     image: certKalasadanImg,
-    fitClass: 'object-contain p-1.5 bg-[#F1F6ED]',
+    ambientContain: true,
   },
   {
     id: 'gal-lalitkala',
@@ -736,7 +736,7 @@ export const VERSATILITY_GALLERY = [
     subtitle: 'State-Level Art Exhibition Selection',
     caption: 'Selected for the Annual Art Exhibition alongside winning 1st Rank in Maharashtra out of 58,146 students in the Mayor Drawing Competition.',
     image: certLalitkalaImg,
-    fitClass: 'object-contain p-1.5 bg-[#F1F6ED]',
+    ambientContain: true,
   },
   {
     id: 'gal-imo',
@@ -745,7 +745,7 @@ export const VERSATILITY_GALLERY = [
     subtitle: 'Certificate of Merit · Analytical Foundations',
     caption: 'Recognized for mathematical problem-solving early in school alongside LIC Student of the Year honors.',
     image: certImoImg,
-    fitClass: 'object-contain p-1.5 bg-[#F1F6ED]',
+    ambientContain: true,
   },
   {
     id: 'gal-trophies',
@@ -754,7 +754,7 @@ export const VERSATILITY_GALLERY = [
     subtitle: 'Visual Arts, Academics & Co-Curricular Honors',
     caption: 'Collection of trophies earned across state-level drawing competitions, Balshree representation, and school academic excellence.',
     image: trophiesImg,
-    fitClass: 'object-cover object-[50%_30%]',
+    objectPosition: '50% 30%',
   },
   {
     id: 'gal-karate',
@@ -763,7 +763,7 @@ export const VERSATILITY_GALLERY = [
     subtitle: 'Karate Stage Demonstration',
     caption: 'Cultivating focus, resilience, and composure through martial arts alongside classical dance and engineering.',
     image: karateImg,
-    fitClass: 'object-cover object-[50%_25%]',
+    objectPosition: '50% 25%',
   },
   {
     id: 'gal-community',
@@ -772,6 +772,6 @@ export const VERSATILITY_GALLERY = [
     subtitle: 'Collaborative Engineering Cohort',
     caption: 'Field excursions, department mentorship, and building lifelong engineering friendships at Powai campus.',
     image: iitbCommunityImg,
-    fitClass: 'object-cover object-[50%_35%]',
+    objectPosition: '50% 35%',
   },
 ]
