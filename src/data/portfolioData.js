@@ -25,7 +25,7 @@ export const PROFILE = {
   graduation: '2027',
   cpi: '8.32',
   credits: 'Core: 205 | Total: 331',
-  email: 'hiranmayidkolambe@gmail.com',
+  email: '22b4248@iitb.ac.in',
   github: 'https://github.com/hiranmayikolambe',
   portfolioRepo: 'https://github.com/hiranmayikolambe/Portfolio.git',
 }
